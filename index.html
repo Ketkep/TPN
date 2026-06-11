@@ -3,504 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="TPN | Toekomst Plan Nederland — een realistisch plan voor een veiliger, eerlijker en sterker Nederland. Niet links. Niet rechts. Logisch beleid dat werkt.">
-<title>TPN | Toekomst Plan Nederland — Een realistisch plan voor Nederland</title>
+<meta name="description" content="TPN | Toekomst Plan Nederland — een realistisch plan voor een veiliger, eerlijker en sterker Nederland.">
+<title>Home — TPN | Toekomst Plan Nederland</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* ============ Design tokens ============ */
-:root{
-  --navy-900:#0B1F3A;
-  --navy-800:#13294B;
-  --navy-700:#1C3760;
-  --navy-600:#27466F;
-  --bg:#FFFFFF;
-  --bg-alt:#F3F6FA;
-  --text:#1B2735;
-  --text-muted:#46566B;
-  --text-on-dark:#EAF0F8;
-  --text-on-dark-muted:#B9C7DA;
-  --accent:#F5A623;
-  --accent-strong:#C77F08;
-  --accent-soft:rgba(245,166,35,.14);
-  --line:#DCE4EE;
-  --line-on-dark:rgba(255,255,255,.14);
-
-  --radius:14px;
-  --radius-sm:10px;
-  --radius-pill:999px;
-
-  --space-1:.5rem;
-  --space-2:.75rem;
-  --space-3:1rem;
-  --space-4:1.5rem;
-  --space-5:2rem;
-  --space-6:3rem;
-  --space-7:4.5rem;
-  --space-8:6rem;
-
-  --shadow-sm:0 1px 3px rgba(11,31,58,.08);
-  --shadow-md:0 6px 20px rgba(11,31,58,.10);
-  --shadow-lg:0 16px 44px rgba(11,31,58,.16);
-
-  --font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --fs-h1:clamp(2.25rem,5.5vw,3.75rem);
-  --fs-h2:clamp(1.75rem,3.6vw,2.5rem);
-  --fs-h3:clamp(1.2rem,2vw,1.4rem);
-  --fs-statement:clamp(1.9rem,4.6vw,3.1rem);
-  --fs-body:1.0625rem;
-
-  --transition:200ms ease;
-  --maxw:1200px;
-  --header-h:76px;
-}
-
-/* ============ Base ============ */
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
-body{
-  margin:0;
-  font-family:var(--font);
-  font-size:var(--fs-body);
-  line-height:1.65;
-  color:var(--text);
-  background:var(--bg);
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3{line-height:1.15;margin:0 0 var(--space-3);letter-spacing:-.015em}
-h1{font-size:var(--fs-h1);font-weight:800}
-h2{font-size:var(--fs-h2);font-weight:800}
-h3{font-size:var(--fs-h3);font-weight:700}
-p{margin:0 0 var(--space-3)}
-a{color:inherit}
-img,svg{display:block;max-width:100%}
-button{font:inherit;cursor:pointer}
-ul{margin:0;padding:0;list-style:none}
-
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.on-dark :focus-visible{outline-color:var(--accent)}
-
-.container{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
-.section{padding-block:clamp(3.5rem,8vw,var(--space-8))}
-.section-alt{background:var(--bg-alt)}
-.section-dark{background:var(--navy-900);color:var(--text-on-dark)}
-.section-dark .lead,.section-dark p{color:var(--text-on-dark-muted)}
-.section-dark h2,.section-dark h3{color:#fff}
-
-.kicker{
-  display:inline-block;
-  font-size:.8rem;
-  font-weight:700;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--accent-strong);
-  margin-bottom:var(--space-2);
-}
-.section-dark .kicker{color:var(--accent)}
-.lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--text-muted);max-width:46rem}
-.section-head{max-width:48rem;margin-bottom:clamp(2rem,4vw,3rem)}
-
-/* Skip link */
-.skip-link{
-  position:absolute;left:1rem;top:-100%;z-index:200;
-  background:var(--navy-900);color:#fff;
-  padding:.75rem 1.25rem;border-radius:var(--radius-sm);
-  font-weight:700;text-decoration:none;transition:top var(--transition);
-}
-.skip-link:focus{top:1rem}
-
-/* ============ Buttons ============ */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-  min-height:48px;padding:.8rem 1.6rem;
-  border-radius:var(--radius-pill);
-  font-weight:700;font-size:1rem;text-decoration:none;
-  border:2px solid transparent;
-  transition:background var(--transition),color var(--transition),border-color var(--transition),transform var(--transition),box-shadow var(--transition);
-}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0)}
-.btn-primary{background:var(--accent);color:var(--navy-900)}
-.btn-primary:hover{background:#FFB840;box-shadow:0 8px 22px rgba(245,166,35,.35)}
-.btn-secondary{background:transparent;color:var(--navy-900);border-color:var(--navy-900)}
-.btn-secondary:hover{background:var(--navy-900);color:#fff}
-.btn-ghost-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-.btn-ghost-dark:hover{background:rgba(255,255,255,.1);border-color:#fff}
-
-/* ============ Header ============ */
-.site-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid transparent;
-  transition:box-shadow var(--transition),border-color var(--transition);
-}
-.site-header.scrolled{box-shadow:var(--shadow-md);border-bottom-color:var(--line)}
-.header-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);
-  min-height:var(--header-h);
-  transition:min-height var(--transition);
-}
-.site-header.scrolled .header-inner{min-height:62px}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.brand-mark{
-  width:42px;height:42px;flex-shrink:0;
-  display:grid;place-items:center;
-  background:var(--navy-900);color:var(--accent);
-  border-radius:12px;font-weight:800;font-size:.95rem;letter-spacing:.02em;
-}
-.brand-text{line-height:1.15}
-.brand-name{font-weight:800;font-size:1.15rem;color:var(--navy-900);letter-spacing:-.01em}
-.brand-sub{font-size:.72rem;font-weight:600;color:var(--text-muted);letter-spacing:.04em}
-
-.main-nav ul{display:flex;align-items:center;gap:.25rem}
-.main-nav a{
-  display:inline-flex;align-items:center;
-  min-height:44px;padding:.4rem .85rem;
-  font-weight:600;font-size:.95rem;color:var(--text);
-  text-decoration:none;border-radius:var(--radius-sm);
-  transition:background var(--transition),color var(--transition);
-}
-.main-nav a:hover{background:var(--bg-alt);color:var(--navy-900)}
-.nav-cta{margin-left:.5rem}
-.nav-cta .btn{min-height:44px;padding:.55rem 1.3rem;font-size:.95rem}
-
-.menu-toggle{
-  display:none;
-  width:48px;height:48px;
-  background:transparent;border:2px solid var(--line);border-radius:var(--radius-sm);
-  align-items:center;justify-content:center;
-  transition:border-color var(--transition);
-}
-.menu-toggle:hover{border-color:var(--navy-900)}
-.menu-toggle svg{stroke:var(--navy-900)}
-.menu-toggle .icon-close{display:none}
-.menu-toggle[aria-expanded="true"] .icon-open{display:none}
-.menu-toggle[aria-expanded="true"] .icon-close{display:block}
-
-@media (max-width:959px){
-  .menu-toggle{display:inline-flex}
-  .main-nav{
-    position:absolute;top:100%;left:0;right:0;
-    background:#fff;border-bottom:1px solid var(--line);
-    box-shadow:var(--shadow-lg);
-    display:none;
-    padding:var(--space-3) clamp(1.25rem,4vw,2.5rem) var(--space-4);
-  }
-  .main-nav.open{display:block}
-  .main-nav ul{flex-direction:column;align-items:stretch;gap:.25rem}
-  .main-nav a{min-height:48px;font-size:1.05rem}
-  .nav-cta{margin:.5rem 0 0}
-  .nav-cta .btn{width:100%}
-}
-
-/* ============ Compass / future-grid motif ============ */
-.grid-motif{position:relative;overflow:hidden}
-.grid-motif::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:56px 56px;
-  mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 100%);
-  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 100%);
-}
-.grid-motif-light::before{
-  background-image:
-    linear-gradient(rgba(11,31,58,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(11,31,58,.05) 1px,transparent 1px);
-}
-.grid-motif > *{position:relative}
-
-/* ============ Hero ============ */
-.hero{
-  background:
-    radial-gradient(ellipse 70% 60% at 80% -10%,rgba(245,166,35,.16),transparent 60%),
-    linear-gradient(160deg,var(--navy-900) 0%,var(--navy-800) 55%,var(--navy-700) 100%);
-  color:var(--text-on-dark);
-  padding-block:clamp(3.5rem,9vw,7rem);
-}
-.hero-grid{
-  display:grid;grid-template-columns:1fr;gap:clamp(2.5rem,5vw,4rem);
-  align-items:center;
-}
-@media (min-width:960px){
-  .hero-grid{grid-template-columns:1.15fr .85fr}
-}
-.hero h1{color:#fff;margin-bottom:var(--space-3)}
-.hero-sub{
-  font-size:clamp(1.2rem,2.4vw,1.5rem);font-weight:700;color:var(--accent);
-  margin-bottom:var(--space-3);line-height:1.35;
-}
-.hero-body{color:var(--text-on-dark-muted);max-width:38rem;margin-bottom:var(--space-5)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-4)}
-.hero-tagline{
-  display:inline-flex;align-items:center;gap:.6rem;
-  font-weight:700;font-size:.95rem;color:var(--text-on-dark);
-  border:1px solid var(--line-on-dark);
-  border-radius:var(--radius-pill);
-  padding:.5rem 1.1rem;
-  background:rgba(255,255,255,.05);
-}
-.hero-tagline svg{flex-shrink:0;stroke:var(--accent)}
-
-/* Compass panel */
-.compass-panel{
-  background:rgba(255,255,255,.05);
-  border:1px solid var(--line-on-dark);
-  border-radius:var(--radius);
-  padding:clamp(1.25rem,3vw,2rem);
-  backdrop-filter:blur(4px);
-}
-.compass-stage{position:relative;max-width:420px;margin-inline:auto}
-.compass-stage svg{width:100%;height:auto}
-.compass-chip{
-  position:absolute;transform:translate(-50%,-50%);
-  display:inline-flex;align-items:center;gap:.35rem;
-  background:var(--navy-900);
-  border:1px solid rgba(245,166,35,.55);
-  color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.02em;
-  padding:.32rem .75rem;border-radius:var(--radius-pill);
-  box-shadow:var(--shadow-md);white-space:nowrap;
-}
-.compass-chip::before{
-  content:"";width:7px;height:7px;border-radius:50%;
-  background:var(--accent);flex-shrink:0;
-}
-.compass-caption{
-  text-align:center;margin:var(--space-3) 0 0;
-  font-size:.85rem;color:var(--text-on-dark-muted);
-}
-
-/* ============ Cards ============ */
-.card-grid{display:grid;gap:var(--space-4);grid-template-columns:1fr}
-@media (min-width:640px){.card-grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:960px){.card-grid-3{grid-template-columns:repeat(3,1fr)}}
-.card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:var(--space-5);
-  box-shadow:var(--shadow-sm);
-  transition:box-shadow var(--transition),transform var(--transition),border-color var(--transition);
-}
-.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);border-color:rgba(245,166,35,.5)}
-.card h3{margin-bottom:var(--space-2)}
-.card p{margin:0;color:var(--text-muted);font-size:1rem}
-.card-icon{
-  width:52px;height:52px;
-  display:grid;place-items:center;
-  background:var(--accent-soft);
-  border-radius:var(--radius-sm);
-  margin-bottom:var(--space-3);
-}
-.card-icon svg{stroke:var(--accent-strong)}
-
-/* ============ Tabs ============ */
-.tabs{margin-top:var(--space-5)}
-.tablist-wrap{position:relative;margin-bottom:var(--space-4)}
-.tablist{
-  display:flex;gap:.4rem;
-  overflow-x:auto;
-  padding-bottom:.5rem;
-  scrollbar-width:thin;
-  -webkit-overflow-scrolling:touch;
-}
-.tab{
-  flex-shrink:0;
-  min-height:46px;padding:.55rem 1.2rem;
-  background:#fff;
-  border:1.5px solid var(--line);
-  border-radius:var(--radius-pill);
-  font-weight:700;font-size:.95rem;color:var(--text-muted);
-  transition:background var(--transition),color var(--transition),border-color var(--transition);
-}
-.tab:hover{border-color:var(--navy-900);color:var(--navy-900)}
-.tab[aria-selected="true"]{
-  background:var(--navy-900);color:#fff;border-color:var(--navy-900);
-}
-.tabpanel{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:clamp(1.5rem,3.5vw,2.5rem);
-  box-shadow:var(--shadow-sm);
-}
-.tabpanel[hidden]{display:none}
-.tabpanel.fade-in{animation:panelFade 280ms ease}
-@keyframes panelFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.tabpanel-intro{font-size:1.05rem;color:var(--text);max-width:46rem;font-weight:600}
-.tabpanel ul{display:grid;gap:.65rem;margin-top:var(--space-4)}
-@media (min-width:640px){.tabpanel ul{grid-template-columns:repeat(2,1fr)}}
-.tabpanel li{
-  display:flex;align-items:flex-start;gap:.65rem;
-  color:var(--text-muted);font-size:1rem;line-height:1.5;
-}
-.tabpanel li svg{flex-shrink:0;margin-top:.2rem;stroke:var(--accent-strong)}
-
-/* ============ Statement ============ */
-.statement{
-  background:
-    radial-gradient(ellipse 60% 70% at 15% 100%,rgba(245,166,35,.13),transparent 60%),
-    linear-gradient(135deg,var(--navy-900),var(--navy-800));
-}
-.statement-title{font-size:var(--fs-statement);max-width:18ch}
-.statement-title .accent{color:var(--accent)}
-.statement-text{max-width:46rem;font-size:clamp(1.05rem,1.8vw,1.2rem)}
-.statement-quote{
-  margin:var(--space-6) 0 0;
-  padding:var(--space-4) var(--space-5);
-  border-left:4px solid var(--accent);
-  background:rgba(245,166,35,.08);
-  border-radius:0 var(--radius) var(--radius) 0;
-  max-width:42rem;
-}
-.statement-quote p{
-  margin:0;color:#fff;font-weight:700;
-  font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.45;
-}
-
-/* ============ Principes ============ */
-.principles{display:grid;gap:var(--space-4);grid-template-columns:1fr}
-@media (min-width:960px){.principles{grid-template-columns:repeat(3,1fr)}}
-.principle{
-  position:relative;
-  background:var(--bg-alt);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:var(--space-5);
-  overflow:hidden;
-  transition:box-shadow var(--transition),transform var(--transition);
-}
-.principle:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
-.principle-num{
-  font-size:clamp(3rem,6vw,4rem);font-weight:800;line-height:1;
-  color:transparent;
-  -webkit-text-stroke:1.5px var(--accent-strong);
-  margin-bottom:var(--space-3);
-}
-@supports not (-webkit-text-stroke:1px black){
-  .principle-num{color:var(--accent-strong)}
-}
-.principle h3{max-width:22ch}
-.principle p{margin:0;color:var(--text-muted);font-size:1rem}
-
-/* ============ Voor wie ============ */
-.audience-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:var(--space-4)}
-.audience-chip{
-  display:inline-flex;align-items:center;
-  min-height:44px;padding:.5rem 1.2rem;
-  background:#fff;
-  border:1.5px solid var(--line);
-  border-radius:var(--radius-pill);
-  font-weight:700;font-size:.95rem;color:var(--navy-900);
-  transition:border-color var(--transition),background var(--transition);
-}
-.audience-chip:hover{border-color:var(--accent);background:var(--accent-soft)}
-
-/* ============ Doe mee ============ */
-.join-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
-.join-handle{
-  display:inline-flex;align-items:center;gap:.5rem;
-  margin-top:var(--space-4);
-  font-weight:700;color:var(--navy-900);font-size:1.05rem;
-}
-.join-handle svg{stroke:var(--accent-strong)}
-.share-feedback{
-  display:none;margin-top:var(--space-2);
-  font-weight:600;color:var(--accent-strong);font-size:.95rem;
-}
-.share-feedback.show{display:block}
-
-/* ============ Final CTA ============ */
-.final-cta{
-  background:
-    radial-gradient(ellipse 75% 80% at 50% 120%,rgba(245,166,35,.2),transparent 65%),
-    linear-gradient(170deg,var(--navy-800),var(--navy-900));
-  text-align:center;
-}
-.final-cta-inner{max-width:52rem;margin-inline:auto}
-.final-cta h2{font-size:var(--fs-statement);margin-bottom:var(--space-4)}
-.final-cta p{font-size:clamp(1.05rem,1.8vw,1.2rem);margin-bottom:var(--space-5)}
-.final-cta .compass-rose{margin:0 auto var(--space-4)}
-.final-cta-btns{display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center}
-
-/* ============ Footer ============ */
-.site-footer{
-  background:var(--navy-900);color:var(--text-on-dark-muted);
-  border-top:1px solid var(--line-on-dark);
-  padding-block:var(--space-6) var(--space-5);
-  font-size:.95rem;
-}
-.footer-grid{
-  display:grid;gap:var(--space-5);grid-template-columns:1fr;
-  margin-bottom:var(--space-5);
-}
-@media (min-width:640px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
-.footer-brand .brand-mark{margin-bottom:var(--space-3)}
-.footer-brand strong{color:#fff;font-size:1.1rem;display:block;margin-bottom:.35rem}
-.footer-title{
-  font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:#fff;margin-bottom:var(--space-3);
-}
-.footer-links li{margin-bottom:.4rem}
-.footer-links a{
-  display:inline-flex;align-items:center;min-height:32px;
-  color:var(--text-on-dark-muted);text-decoration:none;
-  transition:color var(--transition);
-}
-.footer-links a:hover{color:var(--accent)}
-.footer-bottom{
-  border-top:1px solid var(--line-on-dark);
-  padding-top:var(--space-4);
-  display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:space-between;
-  font-size:.85rem;
-}
-
-/* ============ Reveal animations ============ */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-.reveal.visible{opacity:1;transform:none}
-.reveal-d1{transition-delay:.08s}
-.reveal-d2{transition-delay:.16s}
-.reveal-d3{transition-delay:.24s}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
 <a class="skip-link" href="#main">Direct naar de inhoud</a>
 
-<!-- ============ Header ============ -->
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="TPN — Toekomst Plan Nederland, naar boven">
-      <span class="brand-mark" aria-hidden="true">TPN</span>
-      <span class="brand-text">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo.png" alt="TPN — Toekomst Plan Nederland">
+      <span class="brand-text" aria-hidden="true">
         <span class="brand-name">TPN</span><br>
         <span class="brand-sub">Toekomst Plan Nederland</span>
       </span>
     </a>
-
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menu openen of sluiten">
       <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
     </button>
-
     <nav class="main-nav" id="mainNav" aria-label="Hoofdnavigatie">
       <ul>
-        <li><a href="#waarom">Waarom TPN</a></li>
-        <li><a href="#kernpunten">Kernpunten</a></li>
-        <li><a href="#standpunten">Standpunten</a></li>
-        <li><a href="#koers">Onze koers</a></li>
-        <li><a href="#doemee">Doe mee</a></li>
-        <li class="nav-cta"><a class="btn btn-primary" href="#doemee">Doe mee</a></li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="waarom-tpn.html">Waarom TPN</a></li>
+        <li><a href="standpunten.html">Standpunten</a></li>
+        <li><a href="onze-koers.html">Onze koers</a></li>
+        <li><a href="doe-mee.html">Doe mee</a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href="doe-mee.html">Doe mee</a></li>
       </ul>
     </nav>
   </div>
@@ -508,16 +42,16 @@ ul{margin:0;padding:0;list-style:none}
 
 <main id="main">
 
-  <!-- ============ Hero ============ -->
-  <section class="hero grid-motif" id="top" aria-labelledby="hero-title">
+  <!-- Hero -->
+  <section class="hero grid-motif" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div>
         <h1 id="hero-title">Toekomst Plan Nederland</h1>
         <p class="hero-sub">Een realistisch plan voor een veiliger, eerlijker en sterker Nederland.</p>
         <p class="hero-body">TPN is een nieuwe Nederlandse beweging voor mensen die vinden dat politiek weer moet draaien om oplossingen. Niet om partijbelang, symbooldiscussies of loze beloftes, maar om duidelijke keuzes voor veiligheid, zorg, werk, onderwijs en de toekomst van Nederland.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#kernpunten">Bekijk onze kernpunten</a>
-          <a class="btn btn-ghost-dark" href="#waarom">Waarom TPN?</a>
+          <a class="btn btn-primary" href="standpunten.html">Bekijk onze standpunten</a>
+          <a class="btn btn-ghost-dark" href="waarom-tpn.html">Waarom TPN?</a>
         </div>
         <p class="hero-tagline">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16 8 13.5 13.5 8 16 10.5 10.5 16 8"/></svg>
@@ -528,11 +62,9 @@ ul{margin:0;padding:0;list-style:none}
       <div class="compass-panel" aria-label="De vijf hoofdthema's van TPN rond een kompas: veiligheid, zorg, werk, onderwijs en toekomst" role="img">
         <div class="compass-stage">
           <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
-            <!-- outer rings -->
             <circle cx="200" cy="200" r="178" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
             <circle cx="200" cy="200" r="140" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
-            <circle cx="200" cy="200" r="100" stroke="rgba(245,166,35,.35)" stroke-width="1" stroke-dasharray="3 7"/>
-            <!-- tick marks -->
+            <circle cx="200" cy="200" r="100" stroke="rgba(228,117,11,.4)" stroke-width="1" stroke-dasharray="3 7"/>
             <g stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round">
               <line x1="200" y1="60" x2="200" y2="74"/>
               <line x1="200" y1="326" x2="200" y2="340"/>
@@ -545,16 +77,13 @@ ul{margin:0;padding:0;list-style:none}
               <line x1="299" y1="299" x2="289" y2="289"/>
               <line x1="101" y1="299" x2="111" y2="289"/>
             </g>
-            <!-- crosshair lines -->
             <line x1="200" y1="90" x2="200" y2="310" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
             <line x1="90" y1="200" x2="310" y2="200" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-            <!-- needle -->
-            <polygon points="200,118 216,200 200,232 184,200" fill="#F5A623" opacity=".95"/>
+            <polygon points="200,118 216,200 200,232 184,200" fill="#E4750B" opacity=".95"/>
             <polygon points="200,282 188,200 200,168 212,200" fill="rgba(255,255,255,.28)"/>
-            <circle cx="200" cy="200" r="11" fill="#0B1F3A" stroke="#F5A623" stroke-width="2.5"/>
-            <circle cx="200" cy="200" r="3.5" fill="#F5A623"/>
-            <!-- N marker -->
-            <text x="200" y="44" text-anchor="middle" fill="#F5A623" font-family="Manrope,system-ui,sans-serif" font-size="20" font-weight="800">N</text>
+            <circle cx="200" cy="200" r="11" fill="#01213C" stroke="#E4750B" stroke-width="2.5"/>
+            <circle cx="200" cy="200" r="3.5" fill="#E4750B"/>
+            <text x="200" y="44" text-anchor="middle" fill="#E4750B" font-family="Manrope,system-ui,sans-serif" font-size="20" font-weight="800">N</text>
           </svg>
           <span class="compass-chip" style="left:50%;top:0%">Toekomst</span>
           <span class="compass-chip" style="left:8%;top:34%">Veiligheid</span>
@@ -567,43 +96,8 @@ ul{margin:0;padding:0;list-style:none}
     </div>
   </section>
 
-  <!-- ============ Waarom TPN ============ -->
-  <section class="section" id="waarom" aria-labelledby="waarom-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">De beweging</span>
-        <h2 id="waarom-title">Waarom TPN bestaat</h2>
-        <p class="lead">Veel Nederlanders herkennen hetzelfde probleem: politiek voelt te vaak traag, verdeeld en los van de werkelijkheid. Grote problemen worden vooruitgeschoven, terwijl gewone mensen de gevolgen merken in hun portemonnee, hun wijk, hun werk en hun toekomst.</p>
-        <p class="lead">TPN wil terug naar politiek met verantwoordelijkheid. Heldere keuzes, eerlijke uitleg en plannen die uitvoerbaar zijn. Geen makkelijke slogans, maar een nuchtere koers voor een land dat weer vooruit durft te kijken.</p>
-      </div>
-      <div class="card-grid card-grid-3">
-        <article class="card reveal">
-          <div class="card-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg>
-          </div>
-          <h3>Minder theater</h3>
-          <p>Politiek moet minder draaien om beeldvorming en meer om resultaat.</p>
-        </article>
-        <article class="card reveal reveal-d1">
-          <div class="card-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 5a3.5 3.5 0 0 0 7 0L8 7"/><path d="M19 7l-3 5a3.5 3.5 0 0 0 7 0l-2-5"/><path d="M8 21h8"/></svg>
-          </div>
-          <h3>Meer verantwoordelijkheid</h3>
-          <p>Wie keuzes maakt, moet ook eerlijk uitleggen wat die kosten en opleveren.</p>
-        </article>
-        <article class="card reveal reveal-d2">
-          <div class="card-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-          </div>
-          <h3>Langere termijn</h3>
-          <p>Nederland heeft beleid nodig dat verder kijkt dan de volgende peiling.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Kernpunten ============ -->
-  <section class="section section-alt grid-motif grid-motif-light" id="kernpunten" aria-labelledby="kernpunten-title">
+  <!-- Kernpunten -->
+  <section class="section" aria-labelledby="kernpunten-title">
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">De koers</span>
@@ -617,6 +111,9 @@ ul{margin:0;padding:0;list-style:none}
           </div>
           <h3>Veiligheid eerst</h3>
           <p>Zonder veiligheid is vrijheid kwetsbaar. TPN wil geweld, intimidatie, overlast en georganiseerde criminaliteit harder en consequenter aanpakken.</p>
+          <a class="card-link" href="standpunten.html#veiligheid">Lees meer
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </a>
         </article>
         <article class="card reveal reveal-d1">
           <div class="card-icon">
@@ -624,6 +121,9 @@ ul{margin:0;padding:0;list-style:none}
           </div>
           <h3>Zorg die betaalbaar blijft</h3>
           <p>TPN wil een zorgstelsel waarin betaalbaarheid, preventie en verantwoordelijkheid centraal staan. Gezondheid begint niet pas in het ziekenhuis.</p>
+          <a class="card-link" href="standpunten.html#zorg">Lees meer
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </a>
         </article>
         <article class="card reveal reveal-d2">
           <div class="card-icon">
@@ -631,6 +131,9 @@ ul{margin:0;padding:0;list-style:none}
           </div>
           <h3>Werk moet lonen</h3>
           <p>Wie werkt, onderneemt of bijdraagt, moet vooruit kunnen komen. TPN wil dat gewone werkenden niet telkens de rekening betalen.</p>
+          <a class="card-link" href="standpunten.html#economie">Lees meer
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </a>
         </article>
         <article class="card reveal">
           <div class="card-icon">
@@ -638,6 +141,9 @@ ul{margin:0;padding:0;list-style:none}
           </div>
           <h3>Grip op migratie</h3>
           <p>TPN kiest voor streng maar eerlijk migratiebeleid. Bescherming waar nodig, maar wel met controle, integratie en duidelijke grenzen.</p>
+          <a class="card-link" href="standpunten.html#migratie">Lees meer
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </a>
         </article>
         <article class="card reveal reveal-d1">
           <div class="card-icon">
@@ -645,6 +151,9 @@ ul{margin:0;padding:0;list-style:none}
           </div>
           <h3>Sterk onderwijs</h3>
           <p>Rust, structuur en kwaliteit moeten terug in het onderwijs. Kleinere klassen, betere begeleiding en meer focus op basisvaardigheden.</p>
+          <a class="card-link" href="standpunten.html#onderwijs">Lees meer
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </a>
         </article>
         <article class="card reveal reveal-d2">
           <div class="card-icon">
@@ -652,127 +161,16 @@ ul{margin:0;padding:0;list-style:none}
           </div>
           <h3>Toekomstbestendige energie</h3>
           <p>TPN kiest voor realistische verduurzaming: kernenergie, wind op zee, minder afhankelijkheid en een betaalbare energierekening.</p>
+          <a class="card-link" href="standpunten.html#energie">Lees meer
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ Standpunten (tabs) ============ -->
-  <section class="section" id="standpunten" aria-labelledby="standpunten-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Per thema</span>
-        <h2 id="standpunten-title">Waar TPN voor staat</h2>
-        <p class="lead">Onze richting per thema, kort en concreet. Voorstellen die we verder willen uitwerken — samen met de mensen om wie het gaat.</p>
-      </div>
-
-      <div class="tabs reveal" id="standpuntenTabs">
-        <div class="tablist-wrap">
-          <div class="tablist" role="tablist" aria-label="Standpunten per thema">
-            <button class="tab" role="tab" id="tab-zorg" aria-controls="panel-zorg" aria-selected="true">Zorg</button>
-            <button class="tab" role="tab" id="tab-veiligheid" aria-controls="panel-veiligheid" aria-selected="false" tabindex="-1">Veiligheid</button>
-            <button class="tab" role="tab" id="tab-migratie" aria-controls="panel-migratie" aria-selected="false" tabindex="-1">Migratie</button>
-            <button class="tab" role="tab" id="tab-economie" aria-controls="panel-economie" aria-selected="false" tabindex="-1">Economie</button>
-            <button class="tab" role="tab" id="tab-onderwijs" aria-controls="panel-onderwijs" aria-selected="false" tabindex="-1">Onderwijs</button>
-            <button class="tab" role="tab" id="tab-energie" aria-controls="panel-energie" aria-selected="false" tabindex="-1">Energie</button>
-            <button class="tab" role="tab" id="tab-jongeren" aria-controls="panel-jongeren" aria-selected="false" tabindex="-1">Jongeren</button>
-            <button class="tab" role="tab" id="tab-europa" aria-controls="panel-europa" aria-selected="false" tabindex="-1">Europa &amp; defensie</button>
-          </div>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-zorg" aria-labelledby="tab-zorg" tabindex="0">
-          <p class="tabpanel-intro">TPN wil een zorgstelsel zonder onnodige winstprikkels, met een sterke publieke basisverzekeraar, lagere drempels voor noodzakelijke zorg en veel meer aandacht voor preventie.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Staatsverzekeraar zonder winstoogmerk</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Lagere basispremie met eerlijke inkomensafhankelijke bijdrage</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Lager eigen risico</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Gezond gedrag belonen</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Gratis gezonde schoolmaaltijden en sportvouchers</li>
-          </ul>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-veiligheid" aria-labelledby="tab-veiligheid" tabindex="0" hidden>
-          <p class="tabpanel-intro">Veiligheid is een kerntaak van de overheid. TPN wil dat slachtoffers centraler staan en dat geweld en herhaalde criminaliteit consequenter worden bestraft.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Zwaardere straffen voor geweld</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Meer zichtbare handhaving</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Hardere aanpak van recidive</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Slachtoffers centraal</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Minder tolerantie voor intimidatie en straatterreur</li>
-          </ul>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-migratie" aria-labelledby="tab-migratie" tabindex="0" hidden>
-          <p class="tabpanel-intro">TPN wil grip op migratie zonder menselijkheid te verliezen. Hulp voor wie echt bescherming nodig heeft, maar sneller en strenger beslissen bij kansarme aanvragen.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Controle over instroom</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Snellere procedures</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Integratie niet vrijblijvend</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Taal, werk en Nederlandse normen centraal</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Eerlijk maar duidelijk beleid</li>
-          </ul>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-economie" aria-labelledby="tab-economie" tabindex="0" hidden>
-          <p class="tabpanel-intro">TPN kiest voor sociaal-realistische economie. Ondernemers zijn nodig, werkenden moeten beschermd worden en basisvoorzieningen moeten betaalbaar blijven.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Werk moet meer lonen</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Eerlijke belastingdruk</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Minder onnodige regels voor ondernemers</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Bescherming van gewone werkenden</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Betaalbare basisvoorzieningen</li>
-          </ul>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-onderwijs" aria-labelledby="tab-onderwijs" tabindex="0" hidden>
-          <p class="tabpanel-intro">TPN wil rust en kwaliteit terug in de klas. Leraren moeten kunnen lesgeven, leerlingen moeten beter begeleid worden en basisvaardigheden moeten prioriteit krijgen.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Klassen richting maximaal 25 leerlingen</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Meer focus op lezen, rekenen en schrijven</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Minder bureaucratie voor docenten</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Meer structuur en discipline</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Betere begeleiding voor leerlingen</li>
-          </ul>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-energie" aria-labelledby="tab-energie" tabindex="0" hidden>
-          <p class="tabpanel-intro">TPN wil verduurzamen zonder wensdenken. Nederland moet schoner worden, maar ook betaalbaar, betrouwbaar en minder afhankelijk van het buitenland.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Kernenergie</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Wind op zee</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Minder energie-afhankelijkheid</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Betaalbare energierekening</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Klimaatbeleid dat uitvoerbaar blijft</li>
-          </ul>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-jongeren" aria-labelledby="tab-jongeren" tabindex="0" hidden>
-          <p class="tabpanel-intro">TPN wil jongeren beschermen tegen verslaving, prestatiedruk en schadelijke online invloed. Vrijheid betekent ook bescherming tegen systemen die bewust verslavend zijn ontworpen.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Social media onder 16 sterk beperken</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Digitale weerbaarheid op school</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Platforms verantwoordelijker maken</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Minder online prestatiedruk</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Meer aandacht voor mentale rust</li>
-          </ul>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-europa" aria-labelledby="tab-europa" tabindex="0" hidden>
-          <p class="tabpanel-intro">TPN wil dat Nederland internationaal sterk blijft, maar wel met eigenbelang en veiligheid als uitgangspunt.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>In de EU blijven, maar kritischer</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>In de NAVO blijven</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Investeren in defensie</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Nederlandse belangen beter beschermen</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 19 7"/></svg>Minder naïviteit over internationale dreigingen</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Statement ============ -->
-  <section class="section section-dark statement grid-motif on-dark" id="koers" aria-labelledby="statement-title">
+  <!-- Statement -->
+  <section class="section section-dark statement grid-motif" aria-labelledby="statement-title">
     <div class="container">
       <div class="reveal">
         <span class="kicker">Onze koers</span>
@@ -785,262 +183,90 @@ ul{margin:0;padding:0;list-style:none}
     </div>
   </section>
 
-  <!-- ============ Drie principes ============ -->
-  <section class="section" aria-labelledby="principes-title">
+  <!-- Teasers -->
+  <section class="section section-cream grid-motif grid-motif-light" aria-labelledby="ontdek-title">
     <div class="container">
       <div class="section-head reveal">
-        <span class="kicker">Fundament</span>
-        <h2 id="principes-title">Drie principes</h2>
+        <span class="kicker">Verder lezen</span>
+        <h2 id="ontdek-title">Ontdek TPN</h2>
       </div>
-      <div class="principles">
-        <article class="principle reveal">
-          <div class="principle-num" aria-hidden="true">01</div>
-          <h3>Veiligheid is de basis van vrijheid</h3>
-          <p>Vrijheid bestaat alleen als mensen zich veilig voelen in hun straat, op school, in het OV en online.</p>
-        </article>
-        <article class="principle reveal reveal-d1">
-          <div class="principle-num" aria-hidden="true">02</div>
-          <h3>Gezondheid begint vóór het ziekenhuis</h3>
-          <p>Een toekomstbestendig zorgstelsel investeert in preventie, leefstijl, sport, voeding en mentale gezondheid.</p>
-        </article>
-        <article class="principle reveal reveal-d2">
-          <div class="principle-num" aria-hidden="true">03</div>
-          <h3>Werkenden mogen niet telkens de rekening betalen</h3>
-          <p>Nederland draait op mensen die elke dag bijdragen. Beleid moet hen sterker maken, niet verder belasten.</p>
-        </article>
+      <div class="card-grid card-grid-3">
+        <a class="card teaser-card reveal" href="waarom-tpn.html">
+          <h3>Waarom TPN
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </h3>
+          <p>Waarom Nederland een nieuwe beweging nodig heeft — en wat TPN anders wil doen.</p>
+        </a>
+        <a class="card teaser-card reveal reveal-d1" href="onze-koers.html">
+          <h3>Onze koers
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </h3>
+          <p>Drie principes en een werkwijze die draait om wat aantoonbaar werkt.</p>
+        </a>
+        <a class="card teaser-card reveal reveal-d2" href="doe-mee.html">
+          <h3>Doe mee
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+          </h3>
+          <p>TPN begint als beweging: denk mee, volg ons en deel het plan.</p>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ Voor wie ============ -->
-  <section class="section section-alt grid-motif grid-motif-light" aria-labelledby="voorwie-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">De mensen</span>
-        <h2 id="voorwie-title">Voor wie is TPN?</h2>
-        <p class="lead">TPN is er voor Nederlanders die klaar zijn met stilstand, maar ook geen behoefte hebben aan extreme oplossingen. Voor mensen die willen dat werken loont, zorg betaalbaar blijft, scholen rustiger worden, wijken veiliger zijn en Nederland weer vooruitdenkt.</p>
-      </div>
-      <ul class="audience-chips reveal" aria-label="Voor wie TPN er is">
-        <li class="audience-chip">Werkenden</li>
-        <li class="audience-chip">Jongeren</li>
-        <li class="audience-chip">Gezinnen</li>
-        <li class="audience-chip">Ondernemers</li>
-        <li class="audience-chip">Studenten</li>
-        <li class="audience-chip">Ouderen</li>
-        <li class="audience-chip">Mensen die vooruit willen</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ Doe mee ============ -->
-  <section class="section" id="doemee" aria-labelledby="doemee-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Beweging</span>
-        <h2 id="doemee-title">Doe mee met TPN</h2>
-        <p class="lead">TPN begint als beweging. Door ideeën te delen, mensen te bereiken en samen een serieus plan voor Nederland te bouwen. Wil je meedenken, volgen of helpen groeien? Sluit je aan.</p>
-      </div>
-      <div class="reveal">
-        <div class="join-actions">
-          <a class="btn btn-primary" href="#" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-            Volg TPN op Instagram
-          </a>
-          <a class="btn btn-secondary" href="#">Denk mee</a>
-          <button class="btn btn-secondary" id="shareBtn" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="7.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="16.6"/></svg>
-            Deel het plan
-          </button>
-        </div>
-        <p class="share-feedback" id="shareFeedback" role="status">Link gekopieerd — deel het plan met anderen.</p>
-        <p class="join-handle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-          @toekomstplannederland
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Final CTA ============ -->
-  <section class="section section-dark final-cta grid-motif on-dark" aria-labelledby="cta-title">
-    <div class="container final-cta-inner reveal">
+  <!-- Afsluitende CTA -->
+  <section class="section section-dark cta-block grid-motif" aria-labelledby="cta-title">
+    <div class="container cta-inner reveal">
       <svg class="compass-rose" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <circle cx="32" cy="32" r="29" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
-        <circle cx="32" cy="32" r="20" stroke="rgba(245,166,35,.4)" stroke-width="1" stroke-dasharray="2 5"/>
-        <polygon points="32,12 37,32 32,40 27,32" fill="#F5A623"/>
+        <circle cx="32" cy="32" r="20" stroke="rgba(228,117,11,.45)" stroke-width="1" stroke-dasharray="2 5"/>
+        <polygon points="32,12 37,32 32,40 27,32" fill="#E4750B"/>
         <polygon points="32,52 28,32 32,24 36,32" fill="rgba(255,255,255,.3)"/>
-        <circle cx="32" cy="32" r="3.5" fill="#0B1F3A" stroke="#F5A623" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="3.5" fill="#01213C" stroke="#E4750B" stroke-width="1.5"/>
       </svg>
       <h2 id="cta-title">Nederland heeft geen behoefte aan meer loze beloftes. Nederland heeft een plan nodig.</h2>
       <p>TPN staat voor politiek met gezond verstand, duidelijke keuzes en verantwoordelijkheid voor de toekomst.</p>
-      <div class="final-cta-btns">
-        <a class="btn btn-primary" href="#kernpunten">Bekijk de kernpunten</a>
-        <a class="btn btn-ghost-dark" href="#doemee">Doe mee</a>
+      <div class="cta-btns">
+        <a class="btn btn-primary" href="standpunten.html">Bekijk de standpunten</a>
+        <a class="btn btn-ghost-dark" href="doe-mee.html">Doe mee</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- ============ Footer ============ -->
-<footer class="site-footer on-dark">
+<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">TPN</span>
+        <span class="logo-badge"><img src="assets/logo.png" alt=""></span>
         <strong>TPN | Toekomst Plan Nederland</strong>
         <p>Een realistisch plan voor een veiliger, eerlijker en sterker Nederland.</p>
       </div>
       <nav aria-label="Footernavigatie">
-        <h3 class="footer-title">Navigatie</h3>
+        <h2 class="footer-title">Navigatie</h2>
         <ul class="footer-links">
-          <li><a href="#waarom">Waarom TPN</a></li>
-          <li><a href="#kernpunten">Kernpunten</a></li>
-          <li><a href="#standpunten">Standpunten</a></li>
-          <li><a href="#doemee">Doe mee</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="waarom-tpn.html">Waarom TPN</a></li>
+          <li><a href="standpunten.html">Standpunten</a></li>
+          <li><a href="onze-koers.html">Onze koers</a></li>
+          <li><a href="doe-mee.html">Doe mee</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
       <div>
-        <h3 class="footer-title">Volg ons</h3>
+        <h2 class="footer-title">Volg ons</h2>
         <ul class="footer-links">
-          <li><a href="#" rel="noopener">Instagram — @toekomstplannederland</a></li>
+          <li><a href="https://www.instagram.com/toekomstplannederland" rel="noopener" target="_blank">Instagram — @toekomstplannederland</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> TPN | Toekomst Plan Nederland</span>
+      <span>© <span class="js-year">2026</span> TPN | Toekomst Plan Nederland</span>
       <span>Politiek met een plan.</span>
     </div>
   </div>
 </footer>
 
-<script>
-(function(){
-  "use strict";
-
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---- Header: compact + schaduw bij scrollen ---- */
-  var header = document.getElementById("siteHeader");
-  function onScroll(){
-    header.classList.toggle("scrolled", window.scrollY > 40);
-  }
-  window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
-
-  /* ---- Mobiel menu ---- */
-  var menuToggle = document.getElementById("menuToggle");
-  var mainNav = document.getElementById("mainNav");
-
-  function setMenu(open){
-    menuToggle.setAttribute("aria-expanded", String(open));
-    mainNav.classList.toggle("open", open);
-  }
-  menuToggle.addEventListener("click", function(){
-    setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
-  });
-  mainNav.addEventListener("click", function(e){
-    if(e.target.closest("a")) setMenu(false);
-  });
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true"){
-      setMenu(false);
-      menuToggle.focus();
-    }
-  });
-
-  /* ---- Tabs (WAI-ARIA) ---- */
-  var tabsRoot = document.getElementById("standpuntenTabs");
-  var tabs = Array.prototype.slice.call(tabsRoot.querySelectorAll('[role="tab"]'));
-  var panels = Array.prototype.slice.call(tabsRoot.querySelectorAll('[role="tabpanel"]'));
-
-  function activateTab(tab, focus){
-    tabs.forEach(function(t){
-      var selected = t === tab;
-      t.setAttribute("aria-selected", String(selected));
-      t.tabIndex = selected ? 0 : -1;
-    });
-    panels.forEach(function(p){
-      var show = p.id === tab.getAttribute("aria-controls");
-      p.hidden = !show;
-      if(show && !reducedMotion){
-        p.classList.remove("fade-in");
-        void p.offsetWidth; /* herstart de fade-animatie */
-        p.classList.add("fade-in");
-      }
-    });
-    if(focus) tab.focus();
-  }
-
-  tabs.forEach(function(tab, i){
-    tab.addEventListener("click", function(){ activateTab(tab, false); });
-    tab.addEventListener("keydown", function(e){
-      var next = null;
-      if(e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(i + 1) % tabs.length];
-      else if(e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if(e.key === "Home") next = tabs[0];
-      else if(e.key === "End") next = tabs[tabs.length - 1];
-      else if(e.key === "Enter" || e.key === " "){ e.preventDefault(); activateTab(tab, false); return; }
-      if(next){
-        e.preventDefault();
-        activateTab(next, true);
-        next.scrollIntoView({block:"nearest", inline:"nearest", behavior: reducedMotion ? "auto" : "smooth"});
-      }
-    });
-  });
-
-  /* ---- Reveal on scroll ---- */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if(reducedMotion || !("IntersectionObserver" in window)){
-    revealEls.forEach(function(el){ el.classList.add("visible"); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add("visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
-    revealEls.forEach(function(el){ io.observe(el); });
-  }
-
-  /* ---- Deel het plan ---- */
-  var shareBtn = document.getElementById("shareBtn");
-  var shareFeedback = document.getElementById("shareFeedback");
-  var shareData = {
-    title: "TPN | Toekomst Plan Nederland",
-    text: "Nederland heeft geen behoefte aan meer loze beloftes. Nederland heeft een plan nodig.",
-    url: window.location.href
-  };
-
-  function showCopied(){
-    shareFeedback.classList.add("show");
-    window.setTimeout(function(){ shareFeedback.classList.remove("show"); }, 4000);
-  }
-  function copyFallback(){
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(shareData.url).then(showCopied, function(){
-        window.prompt("Kopieer deze link:", shareData.url);
-      });
-    } else {
-      window.prompt("Kopieer deze link:", shareData.url);
-    }
-  }
-  shareBtn.addEventListener("click", function(){
-    if(navigator.share){
-      navigator.share(shareData).catch(function(err){
-        if(err && err.name !== "AbortError") copyFallback();
-      });
-    } else {
-      copyFallback();
-    }
-  });
-
-  /* ---- Jaartal ---- */
-  document.getElementById("year").textContent = String(new Date().getFullYear());
-})();
-</script>
-
+<script src="js/main.js"></script>
 </body>
 </html>
