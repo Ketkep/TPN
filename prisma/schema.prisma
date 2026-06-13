@@ -1,0 +1,309 @@
+// TPN | Toekomst Plan Nederland — CMS data model
+//
+// Portability note: this schema targets SQLite for local development but is
+// written to be PostgreSQL-compatible. We deliberately avoid SQLite-only
+// features:
+//   - No Prisma `enum` types (not supported on SQLite). Enum-like fields are
+//     stored as String and validated with zod in the application layer
+//     (see lib/permissions and lib/cms). Allowed values are documented inline.
+//   - No native `Json` columns. Structured content is stored as JSON in String
+//     columns (suffix `Json`) and parsed/validated with zod.
+// To deploy on PostgreSQL: change `provider` to "postgresql" and point
+// DATABASE_URL at your Postgres instance. No further schema changes required.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Auth & users
+// ---------------------------------------------------------------------------
+
+// role: SUPER_ADMIN | ADMIN | EDITOR | AUTHOR | VIEWER | MEMBER  (see lib/permissions)
+// status: ACTIVE | INACTIVE
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("MEMBER")
+  status       String    @default("ACTIVE")
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions     Session[]
+  auditLogs    AuditLog[]
+  blogPosts    BlogPost[]   @relation("BlogAuthor")
+  mediaFiles   MediaFile[]  @relation("MediaUploader")
+
+  @@index([role])
+  @@index([status])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  // The opaque session token stored (hashed) in the cookie lookup.
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress String?
+  userAgent String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// Tracks failed login attempts for rate limiting (per email+ip bucket).
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  key       String // hashed "email|ip" bucket
+  createdAt DateTime @default(now())
+
+  @@index([key])
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Fixed-page content (homepage and other existing pages)
+// ---------------------------------------------------------------------------
+
+// One row per (pageKey, status). We keep a PUBLISHED row and a DRAFT row side
+// by side so editors can keep working without going live.
+// pageKey: "home" | "waarom-tpn" | "onze-koers" | "doe-mee" | "contact" | "standpunten"
+// status: DRAFT | PUBLISHED
+model PageContent {
+  id          String    @id @default(cuid())
+  pageKey     String
+  status      String    @default("DRAFT")
+  // JSON blob with the full, typed page content (validated by zod per page).
+  dataJson    String
+  version     Int       @default(1)
+  publishedAt DateTime?
+  createdById String?
+  updatedById String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([pageKey, status])
+  @@index([pageKey])
+}
+
+// ---------------------------------------------------------------------------
+// Standpunten (policy themes + proposals)
+// ---------------------------------------------------------------------------
+
+model PolicyTheme {
+  id          String            @id @default(cuid())
+  slug        String            @unique // also used as the in-page anchor
+  name        String
+  summary     String
+  icon        String // icon key, rendered to an inline SVG on the public site
+  problem     String // "Het probleem"
+  direction   String // "Onze richting"
+  notWant     String // "Wat TPN hier niet wil"
+  order       Int               @default(0)
+  active      Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  proposals   PolicyProposal[]
+
+  @@index([order])
+}
+
+// term: SHORT | LONG  ("Korte termijn" / "Lange termijn")
+model PolicyProposal {
+  id        String      @id @default(cuid())
+  themeId   String
+  theme     PolicyTheme @relation(fields: [themeId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  term      String      @default("SHORT")
+  order     Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([themeId])
+  @@index([order])
+}
+
+// ---------------------------------------------------------------------------
+// Free pages (block system)
+// ---------------------------------------------------------------------------
+
+// status: DRAFT | PUBLISHED | ARCHIVED
+model Page {
+  id              String    @id @default(cuid())
+  title           String
+  slug            String    @unique
+  intro           String?
+  featuredImageId String?
+  featuredImage   MediaFile? @relation("PageFeatured", fields: [featuredImageId], references: [id])
+  // Array of content blocks (typed JSON, validated by zod in lib/cms).
+  blocksJson      String    @default("[]")
+  status          String    @default("DRAFT")
+  // SEO
+  metaTitle       String?
+  metaDescription String?
+  ogTitle         String?
+  ogDescription   String?
+  ogImageId       String?
+  publishedAt     DateTime?
+  createdById     String?
+  updatedById     String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status])
+}
+
+// ---------------------------------------------------------------------------
+// Blog / news
+// ---------------------------------------------------------------------------
+
+model BlogCategory {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  slug      String     @unique
+  order     Int        @default(0)
+  createdAt DateTime   @default(now())
+
+  posts     BlogPost[]
+}
+
+// status: DRAFT | REVIEW | PUBLISHED | ARCHIVED
+model BlogPost {
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  excerpt         String?
+  content         String        @default("") // Markdown
+  featuredImageId String?
+  featuredImage   MediaFile?    @relation("PostFeatured", fields: [featuredImageId], references: [id])
+  authorId        String
+  author          User          @relation("BlogAuthor", fields: [authorId], references: [id])
+  categoryId      String?
+  category        BlogCategory? @relation(fields: [categoryId], references: [id])
+  // Comma-free JSON array of tag strings.
+  tagsJson        String        @default("[]")
+  status          String        @default("DRAFT")
+  readingMinutes  Int           @default(1)
+  publishedAt     DateTime?
+  // SEO
+  metaTitle       String?
+  metaDescription String?
+  ogTitle         String?
+  ogDescription   String?
+  ogImageId       String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status])
+  @@index([authorId])
+  @@index([categoryId])
+  @@index([publishedAt])
+}
+
+// ---------------------------------------------------------------------------
+// Media library
+// ---------------------------------------------------------------------------
+
+model MediaFile {
+  id           String     @id @default(cuid())
+  filename     String // normalized stored filename
+  originalName String
+  url          String // public URL, e.g. /uploads/2026/06/foo.png
+  mimeType     String
+  size         Int // bytes
+  width        Int?
+  height       Int?
+  alt          String     @default("")
+  title        String?
+  caption      String?
+  uploaderId   String?
+  uploader     User?      @relation("MediaUploader", fields: [uploaderId], references: [id])
+  createdAt    DateTime   @default(now())
+
+  pagesFeatured Page[]     @relation("PageFeatured")
+  postsFeatured BlogPost[] @relation("PostFeatured")
+
+  @@index([mimeType])
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Navigation
+// ---------------------------------------------------------------------------
+
+// location: HEADER | FOOTER | BOTH
+model NavigationItem {
+  id          String   @id @default(cuid())
+  label       String
+  url         String
+  location    String   @default("HEADER")
+  order       Int      @default(0)
+  active      Boolean  @default(true)
+  openInNew   Boolean  @default(false)
+  // Marks the primary CTA item rendered as a button in the header.
+  isButton    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([location])
+  @@index([order])
+}
+
+// ---------------------------------------------------------------------------
+// Site settings (typed key/value)
+// ---------------------------------------------------------------------------
+
+model SiteSetting {
+  key       String   @id
+  value     String // string or JSON-encoded value; typed accessors in lib/cms
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Audit log
+// ---------------------------------------------------------------------------
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action      String // e.g. LOGIN, CONTENT_PUBLISH, MEDIA_UPLOAD, ROLE_CHANGE
+  entityType  String?
+  entityId    String?
+  description String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Form submissions ("Denk mee" / contact)
+// ---------------------------------------------------------------------------
+
+// status: NEW | HANDLED
+model FormSubmission {
+  id        String   @id @default(cuid())
+  type      String   @default("contact")
+  name      String
+  email     String
+  subject   String?
+  message   String
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+}
