@@ -1,23 +1,25 @@
 // TPN | Toekomst Plan Nederland — CMS data model
 //
-// Portability note: this schema targets SQLite for local development but is
-// written to be PostgreSQL-compatible. We deliberately avoid SQLite-only
-// features:
-//   - No Prisma `enum` types (not supported on SQLite). Enum-like fields are
-//     stored as String and validated with zod in the application layer
-//     (see lib/permissions and lib/cms). Allowed values are documented inline.
+// Portability note: this schema targets PostgreSQL (production-ready and the
+// only viable option on serverless platforms like Vercel, whose filesystem is
+// ephemeral/read-only — SQLite cannot persist or write there). It deliberately
+// avoids database-specific features so it stays simple and portable:
+//   - No Prisma `enum` types. Enum-like fields are stored as String and
+//     validated with zod in the application layer (see lib/permissions, lib/cms).
 //   - No native `Json` columns. Structured content is stored as JSON in String
 //     columns (suffix `Json`) and parsed/validated with zod.
-// To deploy on PostgreSQL: change `provider` to "postgresql" and point
-// DATABASE_URL at your Postgres instance. No further schema changes required.
+// For serverless, DATABASE_URL must be a POOLED connection string (e.g. Neon
+// pooler or `?pgbouncer=true`); DIRECT_URL is a direct connection used only for
+// migrations. For local development you can point both at the same database.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 // ---------------------------------------------------------------------------
