@@ -1,5 +1,5 @@
 import "server-only";
-import { prisma } from "@/lib/db";
+import { prisma, isDatabaseConfigured } from "@/lib/db";
 import { buildPageSchema } from "./fields";
 import { PAGE_DEFAULTS, PAGE_SPECS } from "./pages";
 import { THEME_DEFAULTS } from "./standpunten-defaults";
@@ -26,6 +26,7 @@ export async function getPageContent<T = unknown>(
 ): Promise<T> {
   const fallback = PAGE_DEFAULTS[pageKey];
   if (!PAGE_SPECS[pageKey]) return fallback as T;
+  if (!isDatabaseConfigured()) return fallback as T;
 
   try {
     const row = await prisma.pageContent.findFirst({
@@ -50,15 +51,17 @@ export async function getPageContent<T = unknown>(
 // Active themes ordered for the public standpunten page. Falls back to the
 // default 8 themes (with proposals) when the database has none.
 export async function getThemes() {
-  try {
-    const themes = await prisma.policyTheme.findMany({
-      where: { active: true },
-      orderBy: { order: "asc" },
-      include: { proposals: { orderBy: { order: "asc" } } },
-    });
-    if (themes.length > 0) return themes;
-  } catch {
-    // fall through to defaults
+  if (isDatabaseConfigured()) {
+    try {
+      const themes = await prisma.policyTheme.findMany({
+        where: { active: true },
+        orderBy: { order: "asc" },
+        include: { proposals: { orderBy: { order: "asc" } } },
+      });
+      if (themes.length > 0) return themes;
+    } catch {
+      // fall through to defaults
+    }
   }
 
   // Fallback shape mirrors the Prisma include shape closely enough for render.
@@ -94,26 +97,28 @@ export interface NavItem {
 
 // Navigation for a location ("HEADER" or "FOOTER"), with fallback.
 export async function getNavigation(location: "HEADER" | "FOOTER"): Promise<NavItem[]> {
-  try {
-    const items = await prisma.navigationItem.findMany({
-      where: {
-        active: true,
-        location: { in: [location, "BOTH"] },
-      },
-      orderBy: { order: "asc" },
-    });
-    if (items.length > 0) {
-      return items.map((i) => ({
-        label: i.label,
-        url: i.url,
-        location: i.location,
-        order: i.order,
-        openInNew: i.openInNew,
-        isButton: i.isButton,
-      }));
+  if (isDatabaseConfigured()) {
+    try {
+      const items = await prisma.navigationItem.findMany({
+        where: {
+          active: true,
+          location: { in: [location, "BOTH"] },
+        },
+        orderBy: { order: "asc" },
+      });
+      if (items.length > 0) {
+        return items.map((i) => ({
+          label: i.label,
+          url: i.url,
+          location: i.location,
+          order: i.order,
+          openInNew: i.openInNew,
+          isButton: i.isButton,
+        }));
+      }
+    } catch {
+      // fall through to defaults
     }
-  } catch {
-    // fall through to defaults
   }
   return NAV_DEFAULTS.filter(
     (n) => n.location === location || n.location === "BOTH",
@@ -123,6 +128,7 @@ export async function getNavigation(location: "HEADER" | "FOOTER"): Promise<NavI
 // Typed settings accessor with full fallback to SETTING_DEFAULTS.
 export async function getSettings(): Promise<typeof SETTING_DEFAULTS> {
   const result = { ...SETTING_DEFAULTS } as Record<string, unknown>;
+  if (!isDatabaseConfigured()) return result as typeof SETTING_DEFAULTS;
   try {
     const rows = await prisma.siteSetting.findMany();
     const map = new Map(rows.map((r) => [r.key, r.value]));

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { prisma } from "@/lib/db";
+import { prisma, isDatabaseConfigured } from "@/lib/db";
 
 // Rendered on request (never prerendered at build) so it does not require a
 // live database during `next build`.
@@ -19,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
     priority: p === "/" ? 1 : 0.7,
   }));
+
+  if (!isDatabaseConfigured()) return entries;
 
   try {
     const [pages, posts] = await Promise.all([
